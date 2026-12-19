@@ -258,8 +258,8 @@ button {
     border-radius: var(--radio);
     background-color: var(--color-accion);
     color: #ffffff;
-    font-family: inherit;
-    font-size: inherit;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -276,7 +276,7 @@ button:hover {
 
 /* Botón secundario: solo contorno */
 .boton-secundario {
-    background-color: transparent;
+    background-color: var(--color-fondo);
     color: var(--color-accion);
 }
 
