@@ -1,0 +1,81 @@
+/* ==========================================================
+   Página Productos
+   ========================================================== */
+
+main > p {
+    max-width: 65ch;
+}
+
+/* Tabla de categorías: las celdas de "Línea" (rowspan) en negrita */
+.tabla tbody th {
+    font-family: var(--fuente-titulo);
+    vertical-align: middle;
+}
+
+/* Filas alternas para seguir la lectura */
+.tabla tbody tr:nth-child(even) td {
+    background-color: #fafafa;
+}
+
+/* Productos destacados: tarjetas que se reparten en columnas */
+.producto {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.producto img {
+    width: 100%;
+    height: 14rem;
+    object-fit: contain;
+}
+
+.producto figure {
+    flex: 1;
+}
+
+/* Precio con aspecto de etiqueta */
+.producto p {
+    margin: 1rem 0 0;
+}
+
+.producto strong {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radio);
+    background-color: var(--color-oscuro);
+    color: #ffffff;
+    font-size: 1.15rem;
+}
+
+.producto:hover {
+    border-color: var(--color-texto);
+}
+
+/* Pasos de compra: números en círculo */
+.pasos {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.pasos li {
+    counter-increment: paso;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.6rem;
+}
+
+.pasos li::before {
+    content: counter(paso);
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--color-accion);
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 2rem;
+    text-align: center;
+}
