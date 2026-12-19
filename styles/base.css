@@ -101,7 +101,8 @@ a:hover {
 .saltar {
     position: absolute;
     left: 1rem;
-    top: -3rem;
+    top: 0;
+    transform: translateY(-120%);
     padding: 0.5rem 1rem;
     background-color: var(--color-oscuro);
     color: #ffffff;
@@ -109,7 +110,7 @@ a:hover {
 }
 
 .saltar:focus {
-    top: 1rem;
+    transform: translateY(1rem);
     color: #ffffff;
 }
 
@@ -287,7 +288,8 @@ caption {
 
 th,
 td {
-    padding: 0.75rem 1rem;
+    /* Relleno fluido: más compacto en pantallas pequeñas */
+    padding: 0.6rem clamp(0.5rem, 0.2rem + 1.5vw, 1rem);
     border-top: 1px solid var(--color-linea);
     text-align: left;
     vertical-align: top;
