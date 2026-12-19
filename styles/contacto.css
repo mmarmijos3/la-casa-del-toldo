@@ -1,0 +1,155 @@
+/* ==========================================================
+   Página Contacto
+   ========================================================== */
+
+/* Tabla de sucursales: el teléfono (celda que une tres filas)
+   centrado y destacado */
+.tabla .telefono {
+    text-align: center;
+    font-weight: 700;
+}
+
+.telefono a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mapas: una columna en móvil; dos en tableta y tres en
+   escritorio con las media queries del final */
+.mapas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio);
+}
+
+.mapa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mapa h4 {
+    flex: 1;
+}
+
+/* El atributo height="300" del HTML se reemplaza por una
+   proporción 4:3 para que el mapa se adapte al ancho disponible */
+.mapa iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 0;
+    border-radius: var(--radio);
+}
+
+/* ---------- Formulario ---------- */
+.formulario {
+    width: min(100%, 40rem);
+    padding: var(--espacio);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio);
+}
+
+/* Sin min-width: 0 un fieldset no se encoge por debajo de su contenido */
+.formulario fieldset {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio);
+}
+
+.formulario legend {
+    padding: 0 0.5rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+/* Campos de texto a todo el ancho */
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #8a8a8a;
+    border-radius: var(--radio);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    background-color: #ffffff;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    border-color: var(--color-accion);
+}
+
+/* Grupo de radios dentro del fieldset: sin el marco del fieldset
+   principal, solo su leyenda como etiqueta */
+.formulario .grupo {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.grupo legend {
+    padding: 0;
+    margin-bottom: 0.3rem;
+    font-family: var(--fuente-texto);
+    font-weight: 600;
+}
+
+/* Opciones (radios y casilla): cada control va junto a su etiqueta
+   dentro de .opcion, así nunca se separan al bajar de línea */
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Los radios y la casilla recuperan su tamaño normal */
+.opcion input {
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+}
+
+.opcion label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+/* ---------- Media queries ---------- */
+/* Tableta: dos mapas por fila */
+@media screen and (min-width: 768px) {
+    .mapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Escritorio: los tres mapas en una fila */
+@media screen and (min-width: 1024px) {
+    .mapas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -1,0 +1,89 @@
+/* ==========================================================
+   Página de inicio
+   ========================================================== */
+
+/* Portada: el banner ocupa todo el ancho del contenido */
+.portada {
+    margin-bottom: calc(var(--espacio) * 1.5);
+}
+
+.portada img {
+    width: 100%;
+    border-radius: var(--radio);
+}
+
+.portada figcaption {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/* Las dos tarjetas de presentación quedan una al lado de la otra
+   cuando hay espacio (ver .rejilla en base.css) */
+main > .rejilla {
+    margin-bottom: calc(var(--espacio) * 1.5);
+}
+
+main > .rejilla h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+}
+
+/* Beneficios: tres tarjetas con el título en grande */
+.beneficios {
+    margin: 0;
+}
+
+.beneficios .tarjeta {
+    transition: box-shadow 0.2s;
+}
+
+.beneficios .tarjeta:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.beneficios dt {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.beneficios dd {
+    margin: 0;
+    color: var(--color-suave);
+}
+
+/* Llamada a la ayuda: bloque negro de contraste */
+.ayuda {
+    padding: var(--espacio);
+    border-radius: var(--radio);
+    background-color: var(--color-oscuro);
+    color: #ffffff;
+    text-align: center;
+}
+
+.ayuda h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+}
+
+.ayuda p {
+    margin: 0;
+}
+
+.ayuda a {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ayuda a:hover {
+    color: #cfe3f5;
+}
+
+/* ---------- Media queries ---------- */
+/* Tableta en adelante: los tres beneficios en una fila */
+@media screen and (min-width: 768px) {
+    .beneficios {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

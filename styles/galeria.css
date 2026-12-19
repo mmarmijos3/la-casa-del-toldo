@@ -1,0 +1,59 @@
+/* ==========================================================
+   Página Galería
+   ========================================================== */
+
+/* Imágenes: en móvil, una columna; desde tableta el banner ocupa
+   toda la fila y las cuadradas se reparten debajo (media query) */
+.galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio);
+}
+
+.galeria figure:first-child {
+    grid-column: 1 / -1;
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radio);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.galeria figure:first-child img {
+    aspect-ratio: 16 / 9;
+}
+
+.galeria figure:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Video vertical de TikTok centrado, sin pasarse del ancho */
+.video {
+    width: min(100%, 22rem);
+    margin: 0 auto 1rem;
+}
+
+.video iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border: 0;
+    border-radius: var(--radio);
+    background-color: var(--color-zona);
+}
+
+main section:last-child {
+    text-align: center;
+}
+
+/* ---------- Media queries ---------- */
+/* Tableta en adelante: las imágenes cuadradas en dos columnas */
+@media screen and (min-width: 768px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
