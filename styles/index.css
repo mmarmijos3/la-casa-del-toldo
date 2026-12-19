@@ -4,7 +4,7 @@
 
 /* Portada: el banner ocupa todo el ancho del contenido */
 .portada {
-    margin-block-end: calc(var(--espacio) * 1.5);
+    margin-bottom: calc(var(--espacio) * 1.5);
 }
 
 .portada img {
@@ -22,36 +22,24 @@
 /* Las dos tarjetas de presentación quedan una al lado de la otra
    cuando hay espacio (ver .rejilla en base.css) */
 main > .rejilla {
-    margin-block-end: calc(var(--espacio) * 1.5);
+    margin-bottom: calc(var(--espacio) * 1.5);
 }
 
 main > .rejilla h2 {
     font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
 }
 
-/* Lista con marca de verificación en lugar de viñeta */
-.lista-check {
-    padding-left: 0;
-    list-style: none;
-}
-
-.lista-check li {
-    padding: 0.4rem 0 0.4rem 1.75rem;
-    border-bottom: 1px solid var(--color-linea);
-    position: relative;
-}
-
-.lista-check li::before {
-    content: "✓";
-    position: absolute;
-    left: 0.25rem;
-    color: var(--color-accion);
-    font-weight: 700;
-}
-
 /* Beneficios: tres tarjetas con el título en grande */
 .beneficios {
     margin: 0;
+}
+
+.beneficios .tarjeta {
+    transition: box-shadow 0.2s;
+}
+
+.beneficios .tarjeta:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .beneficios dt {
