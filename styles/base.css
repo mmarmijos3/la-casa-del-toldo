@@ -1,13 +1,15 @@
 /* ==========================================================
    La Casa del Toldo — estilos comunes a todas las páginas
-   Mobile First SIN media queries: el diseño se adapta con
-   flex-wrap, grid auto-fit/minmax, min() y clamp().
+   Mobile First SIN media queries: el diseño parte de una
+   columna y se adapta con flex-wrap, grid (auto-fit y minmax),
+   min() y clamp().
    ========================================================== */
 
 /* ---------- 1. Variables (identidad corporativa) ---------- */
 :root {
-    /* Colores: blanco y negro de alto contraste; el azul del logo
-       (#3a8bcf) se oscurece a #1f6fb2 para cumplir WCAG AA (5,28:1). */
+    /* Blanco y negro de alto contraste; el azul del logotipo
+       (#3a8bcf) se oscurece a #1f6fb2 para que el texto se lea bien
+       sobre blanco (contraste 5,28:1). */
     --color-fondo: #ffffff;
     --color-texto: #111111;
     --color-suave: #4a4a4a;
@@ -17,20 +19,17 @@
     --color-accion-hover: #17588f;
     --color-oscuro: #111111;
 
-    /* Tipografía: serif en títulos, como el logotipo; sans en el texto */
-    --fuente-titulo: Georgia, "Times New Roman", serif;
-    --fuente-texto: "Segoe UI", Roboto, Arial, sans-serif;
+    /* Tipografías de Google Fonts: serif en títulos, como el logotipo */
+    --fuente-titulo: "Lora", Georgia, serif;
+    --fuente-texto: "Open Sans", Arial, sans-serif;
 
-    /* Medidas fluidas: crecen con la pantalla sin media queries */
     --ancho-max: 70rem;
     --espacio: clamp(1rem, 0.6rem + 2vw, 2rem);
-    --radio: 0.5rem;
+    --radio: 8px;
 }
 
 /* ---------- 2. Reinicio básico ---------- */
-*,
-*::before,
-*::after {
+* {
     box-sizing: border-box;
 }
 
@@ -41,7 +40,6 @@ body {
     line-height: 1.6;
     color: var(--color-texto);
     background-color: var(--color-fondo);
-    overflow-wrap: break-word;
 }
 
 img,
@@ -60,7 +58,8 @@ h3,
 h4 {
     font-family: var(--fuente-titulo);
     line-height: 1.2;
-    margin: 0 0 0.5em;
+    margin-top: 0;
+    margin-bottom: 0.5em;
 }
 
 h2 {
@@ -79,34 +78,38 @@ p,
 ul,
 ol,
 dl {
-    margin: 0 0 1em;
+    margin-top: 0;
+    margin-bottom: 1em;
 }
 
-/* ---------- 3. Enlaces y foco visible ---------- */
+/* ---------- 3. Enlaces y foco del teclado ---------- */
 a {
     color: var(--color-accion);
-    text-underline-offset: 0.2em;
 }
 
 a:hover {
     color: var(--color-accion-hover);
 }
 
-:focus-visible {
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
     outline: 3px solid var(--color-accion);
-    outline-offset: 3px;
 }
 
-/* Enlace "Saltar al contenido": oculto hasta recibir el foco */
+/* Enlace "Saltar al contenido": fuera de la pantalla hasta
+   que recibe el foco con la tecla Tab */
 .saltar {
     position: absolute;
     left: 1rem;
     top: 0;
-    transform: translateY(-120%);
     padding: 0.5rem 1rem;
     background-color: var(--color-oscuro);
     color: #ffffff;
     z-index: 10;
+    transform: translateY(-120%);
 }
 
 .saltar:focus {
@@ -117,7 +120,6 @@ a:hover {
 /* ---------- 4. Encabezado y navegación ---------- */
 header {
     border-bottom: 1px solid var(--color-linea);
-    background-color: var(--color-fondo);
 }
 
 /* Logo y lema: en móvil se apilan; con espacio quedan en una fila */
@@ -126,26 +128,20 @@ header {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    column-gap: 1.5rem;
+    gap: 0 1.5rem;
     width: min(100% - 2rem, var(--ancho-max));
-    margin-inline: auto;
-    padding-block: 1rem 0.5rem;
+    margin: 0 auto;
+    padding: 1rem 0 0.5rem;
     text-align: center;
+}
+
+/* El h1 contiene el logotipo: el nombre se lee en su texto alternativo */
+.marca h1 {
+    margin: 0;
 }
 
 .marca img {
     width: clamp(10rem, 8rem + 8vw, 14rem);
-}
-
-.marca h1 {
-    /* El nombre ya está en el logotipo: el h1 se mantiene para
-       lectores de pantalla y buscadores, pero sin ocupar espacio. */
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
 }
 
 .marca p {
@@ -168,7 +164,11 @@ nav ul {
     width: min(100% - 1rem, var(--ancho-max));
     margin: 0 auto;
     padding: 0.5rem 0;
-    list-style: none;
+}
+
+/* Como elementos de bloque, los li ya no muestran viñeta */
+nav li {
+    display: block;
 }
 
 nav a {
@@ -178,6 +178,7 @@ nav a {
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
+    transition: background-color 0.2s;
 }
 
 nav a:hover {
@@ -186,7 +187,7 @@ nav a:hover {
 }
 
 /* Página actual: invertida en blanco */
-nav a[aria-current="page"] {
+nav a.activo {
     background-color: #ffffff;
     color: var(--color-oscuro);
 }
@@ -194,15 +195,16 @@ nav a[aria-current="page"] {
 /* ---------- 5. Contenido principal ---------- */
 main {
     width: min(100% - 2rem, var(--ancho-max));
-    margin-inline: auto;
-    padding-block: var(--espacio);
+    margin: 0 auto;
+    padding: var(--espacio) 0;
 }
 
 section {
-    margin-block-end: calc(var(--espacio) * 1.5);
+    margin-bottom: calc(var(--espacio) * 1.5);
 }
 
-/* Rejilla reutilizable: 1 columna en móvil, 2-4 en pantallas grandes */
+/* Rejilla reutilizable: 1 columna en móvil y 2 a 4 en pantallas
+   grandes, sin media queries */
 .rejilla {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -231,7 +233,23 @@ figcaption {
     color: var(--color-suave);
 }
 
-/* Botón (enlace o botón con aspecto de acción) */
+/* Lista con marca de verificación: el icono es una imagen de
+   fondo de cada li, sin viñeta */
+.lista-check {
+    padding-left: 0;
+}
+
+.lista-check li {
+    display: block;
+    padding: 0.4rem 0 0.4rem 1.9rem;
+    border-bottom: 1px solid var(--color-linea);
+    background-image: url("../img/iconos/check.svg");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 1.2rem;
+}
+
+/* Botones (enlaces o botones con aspecto de acción) */
 .boton,
 button {
     display: inline-block;
@@ -240,10 +258,12 @@ button {
     border-radius: var(--radio);
     background-color: var(--color-accion);
     color: #ffffff;
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .boton:hover,
@@ -251,26 +271,33 @@ button:hover {
     background-color: var(--color-accion-hover);
     border-color: var(--color-accion-hover);
     color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
-/* Botón secundario (contorno) */
-.boton-secundario,
-button[type="reset"] {
+/* Botón secundario: solo contorno */
+.boton-secundario {
     background-color: transparent;
     color: var(--color-accion);
 }
 
-.boton-secundario:hover,
-button[type="reset"]:hover {
+.boton-secundario:hover {
     background-color: var(--color-zona);
     color: var(--color-accion-hover);
 }
 
+/* Icono pequeño junto a un texto */
+.icono {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.35rem;
+}
+
 /* ---------- 6. Tablas ---------- */
-/* El contenedor permite desplazar solo la tabla si no cabe,
-   sin provocar desbordamiento horizontal en la página. */
+/* El contenedor deja desplazar solo la tabla si no cabe, sin
+   provocar desbordamiento horizontal en la página */
 .tabla {
-    overflow-x: auto;
+    overflow: auto;
     border: 1px solid var(--color-linea);
     border-radius: var(--radio);
 }
@@ -292,7 +319,6 @@ td {
     padding: 0.6rem clamp(0.5rem, 0.2rem + 1.5vw, 1rem);
     border-top: 1px solid var(--color-linea);
     text-align: left;
-    vertical-align: top;
 }
 
 thead th {
@@ -312,9 +338,26 @@ footer {
     text-align: center;
 }
 
-footer > * {
+footer p,
+footer address {
     max-width: var(--ancho-max);
-    margin-inline: auto;
+    margin: 0 auto 1em;
+}
+
+footer address {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-style: normal;
+}
+
+/* Redes y datos con icono: se reparten en fila y bajan si no caben */
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
 }
 
 footer a {
@@ -325,9 +368,11 @@ footer a:hover {
     color: #cfe3f5;
 }
 
-footer address {
-    font-style: normal;
-    margin-bottom: 1em;
+.redes a {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 footer small {
