@@ -2,12 +2,17 @@
    Página Contacto
    ========================================================== */
 
-/* Tabla de sucursales: el teléfono (rowspan) centrado y destacado */
-.tabla td[rowspan] {
-    vertical-align: middle;
+/* Tabla de sucursales: el teléfono (celda que une tres filas)
+   centrado y destacado */
+.tabla .telefono {
     text-align: center;
     font-weight: 700;
-    white-space: nowrap;
+}
+
+.telefono a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Mapas: una columna en móvil y hasta tres en escritorio */
@@ -38,6 +43,12 @@
 }
 
 /* ---------- Formulario ---------- */
+.whatsapp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
 .formulario {
     width: min(100%, 40rem);
     padding: var(--espacio);
@@ -45,9 +56,9 @@
     border-radius: var(--radio);
 }
 
-/* Sin esto un fieldset no se encoge por debajo de su contenido */
+/* Sin min-width: 0 un fieldset no se encoge por debajo de su contenido */
 .formulario fieldset {
-    min-inline-size: 0;
+    min-width: 0;
     margin: 0 0 1.5rem;
     padding: 1rem;
     border: 1px solid var(--color-linea);
@@ -55,7 +66,7 @@
 }
 
 .formulario legend {
-    padding-inline: 0.5rem;
+    padding: 0 0.5rem;
     font-family: var(--fuente-titulo);
     font-weight: 700;
 }
@@ -66,20 +77,17 @@
     font-weight: 600;
 }
 
-/* Campos de texto a todo el ancho; radios y casillas no */
-.formulario input:not([type="radio"]):not([type="checkbox"]),
+/* Campos de texto a todo el ancho */
+.formulario input,
 .formulario select,
 .formulario textarea {
     width: 100%;
     padding: 0.7rem;
     border: 1px solid #8a8a8a;
     border-radius: var(--radio);
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
     background-color: #ffffff;
-}
-
-.formulario textarea {
-    resize: vertical;
 }
 
 .formulario input:focus,
@@ -93,26 +101,25 @@
 .opciones {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 0.5rem 1.25rem;
 }
 
 .opcion {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.4rem;
 }
 
-.opciones label {
-    display: inline;
-    margin: 0;
-    font-weight: 400;
-}
-
-.opciones input {
+/* Los radios y la casilla recuperan su tamaño normal */
+.opcion input {
     width: 1.15rem;
     height: 1.15rem;
-    accent-color: var(--color-accion);
+    padding: 0;
+}
+
+.opcion label {
+    margin: 0;
+    font-weight: 400;
 }
 
 .acciones {
