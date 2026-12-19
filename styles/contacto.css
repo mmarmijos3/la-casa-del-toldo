@@ -43,12 +43,6 @@
 }
 
 /* ---------- Formulario ---------- */
-.whatsapp {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
 .formulario {
     width: min(100%, 40rem);
     padding: var(--espacio);
