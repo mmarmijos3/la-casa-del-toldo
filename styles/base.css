@@ -1,8 +1,9 @@
 /* ==========================================================
    La Casa del Toldo — estilos comunes a todas las páginas
-   Mobile First SIN media queries: el diseño parte de una
-   columna y se adapta con flex-wrap, grid (auto-fit y minmax),
-   min() y clamp().
+   Mobile First: los estilos base son los del teléfono y las
+   media queries (min-width) los amplían para tableta (768 px)
+   y escritorio (1024 px). min() y clamp() suavizan los tamaños
+   entre esos puntos.
    ========================================================== */
 
 /* ---------- 1. Variables (identidad corporativa) ---------- */
@@ -203,11 +204,11 @@ section {
     margin-bottom: calc(var(--espacio) * 1.5);
 }
 
-/* Rejilla reutilizable: 1 columna en móvil y 2 a 4 en pantallas
-   grandes, sin media queries */
+/* Rejilla reutilizable: 1 columna en móvil; las media queries
+   del final suben a 2 columnas (o más en cada página) */
 .rejilla {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--espacio);
 }
 
@@ -373,4 +374,30 @@ footer a:hover {
 
 footer small {
     color: #bdbdbd;
+}
+
+/* ---------- 8. Tableta: 768 px o más ---------- */
+@media screen and (min-width: 768px) {
+    /* Logo a la izquierda y lema a la derecha, en una fila */
+    .marca {
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    /* Las rejillas pasan a dos columnas */
+    .rejilla {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- 9. Escritorio: 1024 px o más ---------- */
+@media screen and (min-width: 1024px) {
+    /* Menú con más aire entre enlaces */
+    nav ul {
+        gap: 0.5rem;
+    }
+
+    nav a {
+        padding: 0.7rem 1.25rem;
+    }
 }
