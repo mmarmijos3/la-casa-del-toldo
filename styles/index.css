@@ -1,0 +1,93 @@
+/* ==========================================================
+   Página de inicio
+   ========================================================== */
+
+/* Portada: el banner ocupa todo el ancho del contenido */
+.portada {
+    margin-block-end: calc(var(--espacio) * 1.5);
+}
+
+.portada img {
+    width: 100%;
+    border-radius: var(--radio);
+}
+
+.portada figcaption {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/* Las dos tarjetas de presentación quedan una al lado de la otra
+   cuando hay espacio (ver .rejilla en base.css) */
+main > .rejilla {
+    margin-block-end: calc(var(--espacio) * 1.5);
+}
+
+main > .rejilla h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+}
+
+/* Lista con marca de verificación en lugar de viñeta */
+.lista-check {
+    padding-left: 0;
+    list-style: none;
+}
+
+.lista-check li {
+    padding: 0.4rem 0 0.4rem 1.75rem;
+    border-bottom: 1px solid var(--color-linea);
+    position: relative;
+}
+
+.lista-check li::before {
+    content: "✓";
+    position: absolute;
+    left: 0.25rem;
+    color: var(--color-accion);
+    font-weight: 700;
+}
+
+/* Beneficios: tres tarjetas con el título en grande */
+.beneficios {
+    margin: 0;
+}
+
+.beneficios dt {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.beneficios dd {
+    margin: 0;
+    color: var(--color-suave);
+}
+
+/* Llamada a la ayuda: bloque negro de contraste */
+.ayuda {
+    padding: var(--espacio);
+    border-radius: var(--radio);
+    background-color: var(--color-oscuro);
+    color: #ffffff;
+    text-align: center;
+}
+
+.ayuda h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.9rem);
+}
+
+.ayuda p {
+    margin: 0;
+}
+
+.ayuda a {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ayuda a:hover {
+    color: #cfe3f5;
+}

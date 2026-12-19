@@ -6,6 +6,7 @@
     <meta name="description" content="Almacenes La Casa del Toldo: importación, fabricación y distribución de productos para el hogar en Santo Domingo, Ecuador.">
     <title>Inicio | La Casa del Toldo</title>
     <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -27,43 +28,51 @@
     </header>
 
     <main id="contenido">
-        <figure>
+        <figure class="portada">
             <img src="img/banner-principal.jpg" alt="Banner publicitario: todo lo que necesitas está aquí" width="800" height="450">
             <figcaption>Todo lo que necesitas está aquí.</figcaption>
         </figure>
 
-        <section>
-            <h2>¿Quiénes somos?</h2>
-            <p>Somos una empresa ecuatoriana de Santo Domingo de los Tsáchilas dedicada a la <strong>importación</strong>, <strong>fabricación</strong> y <strong>distribución</strong> de productos para el hogar y prendas de vestir para toda la familia.</p>
-            <p><a href="pages/nosotros.html">Conoce más sobre nosotros</a></p>
-        </section>
+        <div class="rejilla">
+            <section class="tarjeta">
+                <h2>¿Quiénes somos?</h2>
+                <p>Somos una empresa ecuatoriana de Santo Domingo de los Tsáchilas dedicada a la <strong>importación</strong>, <strong>fabricación</strong> y <strong>distribución</strong> de productos para el hogar y prendas de vestir para toda la familia.</p>
+                <p><a class="boton boton-secundario" href="pages/nosotros.html">Conoce más sobre nosotros</a></p>
+            </section>
 
-        <section>
-            <h2>Lo que encontrarás en nuestros almacenes</h2>
-            <ul>
-                <li>Ropa interior para damas, caballeros y niños</li>
-                <li>Ropa para bebés y ropa exterior</li>
-                <li>Productos para el hogar y electrodomésticos</li>
-                <li>Edredones, colchones, sábanas, colchas y toallas</li>
-                <li>Plásticos</li>
-                <li>¡Y muchos productos más!</li>
-            </ul>
-            <p><a href="pages/productos.html">Ver todos los productos</a></p>
-        </section>
+            <section class="tarjeta">
+                <h2>Lo que encontrarás en nuestros almacenes</h2>
+                <ul class="lista-check">
+                    <li>Ropa interior para damas, caballeros y niños</li>
+                    <li>Ropa para bebés y ropa exterior</li>
+                    <li>Productos para el hogar y electrodomésticos</li>
+                    <li>Edredones, colchones, sábanas, colchas y toallas</li>
+                    <li>Plásticos</li>
+                    <li>¡Y muchos productos más!</li>
+                </ul>
+                <p><a class="boton" href="pages/productos.html">Ver todos los productos</a></p>
+            </section>
+        </div>
 
         <section>
             <h2>¿Por qué comprar con nosotros?</h2>
-            <dl>
-                <dt>Ventas al por mayor y menor</dt>
-                <dd>Atendemos tanto a familias como a negocios que buscan abastecerse.</dd>
-                <dt>Envíos a todo el país</dt>
-                <dd>Hacemos llegar tu pedido a cualquier provincia del Ecuador.</dd>
-                <dt>Precios de fábrica</dt>
-                <dd>Al importar y fabricar directamente, ofrecemos precios competitivos.</dd>
+            <dl class="rejilla beneficios">
+                <div class="tarjeta">
+                    <dt>Ventas al por mayor y menor</dt>
+                    <dd>Atendemos tanto a familias como a negocios que buscan abastecerse.</dd>
+                </div>
+                <div class="tarjeta">
+                    <dt>Envíos a todo el país</dt>
+                    <dd>Hacemos llegar tu pedido a cualquier provincia del Ecuador.</dd>
+                </div>
+                <div class="tarjeta">
+                    <dt>Precios de fábrica</dt>
+                    <dd>Al importar y fabricar directamente, ofrecemos precios competitivos.</dd>
+                </div>
             </dl>
         </section>
 
-        <aside>
+        <aside class="ayuda">
             <h2>¿Necesitas ayuda con tu pedido?</h2>
             <p>Escríbenos por <a href="https://wa.me/593999944992" target="_blank" rel="noopener">WhatsApp al 099 994 4992</a> o visita nuestra <a href="pages/contacto.html">página de contacto</a>.</p>
         </aside>

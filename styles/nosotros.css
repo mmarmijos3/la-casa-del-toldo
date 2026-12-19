@@ -1,0 +1,70 @@
+/* ==========================================================
+   Página Nosotros
+   ========================================================== */
+
+/* Presentación: texto destacado con ancho de lectura cómodo */
+.intro p {
+    max-width: 65ch;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+}
+
+/* Misión y visión: dos tarjetas en zona gris */
+main > .rejilla {
+    margin-block-end: calc(var(--espacio) * 1.5);
+}
+
+main > .rejilla .tarjeta {
+    border: none;
+    background-color: var(--color-zona);
+}
+
+main > .rejilla p {
+    margin: 0;
+}
+
+/* Valores: una tarjeta por valor */
+.valores {
+    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.valores dt {
+    font-family: var(--fuente-titulo);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.valores dd {
+    margin: 0;
+    color: var(--color-suave);
+}
+
+/* Sucursales: lista numerada con números grandes */
+.sucursales {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: sucursal;
+}
+
+.sucursales li {
+    counter-increment: sucursal;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-linea);
+}
+
+.sucursales li::before {
+    content: counter(sucursal);
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--color-oscuro);
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 2rem;
+    text-align: center;
+}

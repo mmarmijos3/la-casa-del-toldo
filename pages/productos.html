@@ -6,6 +6,7 @@
     <meta name="description" content="Catálogo de productos para el hogar y ropa de La Casa del Toldo.">
     <title>Productos | La Casa del Toldo</title>
     <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/productos.css">
 </head>
 <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -32,110 +33,118 @@
 
         <section>
             <h3>Categorías</h3>
-            <table border="1">
-                <caption>Categorías de productos disponibles</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Línea</th>
-                        <th scope="col">Categoría</th>
-                        <th scope="col">Dirigido a</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row" rowspan="4">Vestimenta</th>
-                        <td>Ropa interior</td>
-                        <td>Damas, caballeros y niños</td>
-                    </tr>
-                    <tr>
-                        <td>Ropa para bebés</td>
-                        <td>Bebés</td>
-                    </tr>
-                    <tr>
-                        <td>Ropa exterior</td>
-                        <td>Toda la familia</td>
-                    </tr>
-                    <tr>
-                        <td>Pijamas y medias</td>
-                        <td>Toda la familia</td>
-                    </tr>
-                    <tr>
-                        <th scope="row" rowspan="5">Dormitorio y baño</th>
-                        <td>Edredones</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Colchones</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Sábanas</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Colchas</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Toallas</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <th scope="row" rowspan="3">Hogar</th>
-                        <td>Electrodomésticos</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Plásticos</td>
-                        <td>Hogar</td>
-                    </tr>
-                    <tr>
-                        <td>Productos para el hogar</td>
-                        <td>Hogar</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="tabla" tabindex="0" role="region" aria-label="Tabla de categorías de productos">
+                <table>
+                    <caption>Categorías de productos disponibles</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Línea</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Dirigido a</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="4">Vestimenta</th>
+                            <td>Ropa interior</td>
+                            <td>Damas, caballeros y niños</td>
+                        </tr>
+                        <tr>
+                            <td>Ropa para bebés</td>
+                            <td>Bebés</td>
+                        </tr>
+                        <tr>
+                            <td>Ropa exterior</td>
+                            <td>Toda la familia</td>
+                        </tr>
+                        <tr>
+                            <td>Pijamas y medias</td>
+                            <td>Toda la familia</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="5">Dormitorio y baño</th>
+                            <td>Edredones</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Colchones</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Sábanas</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Colchas</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Toallas</td>
+                            <td>Hogar</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="rowgroup" rowspan="3">Hogar</th>
+                            <td>Electrodomésticos</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Plásticos</td>
+                            <td>Hogar</td>
+                        </tr>
+                        <tr>
+                            <td>Productos para el hogar</td>
+                            <td>Hogar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section>
             <h3>Productos destacados</h3>
+            <div class="rejilla">
 
-            <article>
-                <h4>Licuadora Oster</h4>
-                <figure>
-                    <img src="../img/licuadora-oster.gif" alt="Licuadora Oster con vaso de vidrio" width="250" height="250">
-                    <figcaption>Licuadora Oster de vaso de vidrio.</figcaption>
-                </figure>
-                <p>Precio: <strong>$30,00</strong></p>
-            </article>
+                <article class="tarjeta producto">
+                    <h4>Licuadora Oster</h4>
+                    <figure>
+                        <img src="../img/licuadora-oster.gif" alt="Licuadora Oster con vaso de vidrio" width="250" height="250">
+                        <figcaption>Licuadora Oster de vaso de vidrio.</figcaption>
+                    </figure>
+                    <p>Precio: <strong>$30,00</strong></p>
+                </article>
 
-            <article>
-                <h4>Medias Roland</h4>
-                <figure>
-                    <img src="../img/medias-roland.jpg" alt="Seis pares de medias tobilleras Roland en colores pastel" width="250" height="258">
-                    <figcaption>Medias tobilleras Roland en varios colores.</figcaption>
-                </figure>
-                <p>Precio: consultar en almacén.</p>
-            </article>
+                <article class="tarjeta producto">
+                    <h4>Medias Roland</h4>
+                    <figure>
+                        <img src="../img/medias-roland.jpg" alt="Seis pares de medias tobilleras Roland en colores pastel" width="250" height="258">
+                        <figcaption>Medias tobilleras Roland en varios colores.</figcaption>
+                    </figure>
+                    <p>Precio: consultar en almacén.</p>
+                </article>
 
-            <article>
-                <h4>Pijamas GURI</h4>
-                <figure>
-                    <img src="../img/pijamas-guri.jpg" alt="Niña con enterizo deportivo amarillo de la marca GURI" width="250" height="375">
-                    <figcaption>Línea infantil GURI, modelo ETZ32 enterizo deportivo.</figcaption>
-                </figure>
-                <p>Precio: consultar en almacén.</p>
-            </article>
+                <article class="tarjeta producto">
+                    <h4>Pijamas GURI</h4>
+                    <figure>
+                        <img src="../img/pijamas-guri.jpg" alt="Niña con enterizo deportivo amarillo de la marca GURI" width="250" height="375">
+                        <figcaption>Línea infantil GURI, modelo ETZ32 enterizo deportivo.</figcaption>
+                    </figure>
+                    <p>Precio: consultar en almacén.</p>
+                </article>
+            </div>
         </section>
 
         <section>
             <h3>¿Cómo comprar?</h3>
-            <ol>
+            <ol class="pasos">
                 <li>Elige tus productos en cualquiera de nuestras sucursales o consúltalos por WhatsApp.</li>
                 <li>Indica si tu compra es al por mayor o al por menor.</li>
                 <li>Coordina el pago y, si lo necesitas, el envío a tu ciudad.</li>
             </ol>
-            <p><a href="https://wa.me/593999944992" target="_blank" rel="noopener">Consultar disponibilidad por WhatsApp</a></p>
+            <p><a class="boton" href="https://wa.me/593999944992" target="_blank" rel="noopener">Consultar disponibilidad por WhatsApp</a></p>
         </section>
     </main>
 
