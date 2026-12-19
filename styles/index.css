@@ -79,3 +79,11 @@ main > .rejilla h2 {
 .ayuda a:hover {
     color: #cfe3f5;
 }
+
+/* ---------- Media queries ---------- */
+/* Tableta en adelante: los tres beneficios en una fila */
+@media screen and (min-width: 768px) {
+    .beneficios {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
