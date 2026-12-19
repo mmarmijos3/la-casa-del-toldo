@@ -101,7 +101,8 @@ a:hover {
 .saltar {
     position: absolute;
     left: 1rem;
-    top: -3rem;
+    top: 0;
+    transform: translateY(-120%);
     padding: 0.5rem 1rem;
     background-color: var(--color-oscuro);
     color: #ffffff;
@@ -109,7 +110,7 @@ a:hover {
 }
 
 .saltar:focus {
-    top: 1rem;
+    transform: translateY(1rem);
     color: #ffffff;
 }
 
