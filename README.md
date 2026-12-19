@@ -10,11 +10,12 @@ Proyecto del primer y segundo parcial de **Fundamentos de Sistemas Web** (NRC 32
 
 ## Versiones
 - **v1.x (Unidad 1):** HTML5 semántico puro, sin CSS ni JavaScript.
-- **v2.0 (Unidad 2):** estilos CSS con la filosofía *Mobile First*, **sin media queries**.
+- **v2.0 (Unidad 2):** estilos CSS con la filosofía *Mobile First*.
 - **v2.1:** CSS limitado a los temas vistos en clase, tipografías de Google Fonts e iconos de Tabler Icons.
+- **v2.2:** media queries para tableta (768 px) y escritorio (1024 px).
 
-## Diseño (v2.0)
-- **Mobile First sin media queries:** el diseño parte de una columna y se adapta solo a tabletas y escritorio con `grid` (`repeat(auto-fit, minmax(min(100%, 15rem), 1fr))`), `flex-wrap`, `min()` y `clamp()`.
+## Diseño (v2.2)
+- **Mobile First con media queries:** los estilos base son los del teléfono (una columna) y `@media screen and (min-width: 768px)` y `@media screen and (min-width: 1024px)` los amplían para tableta y escritorio (rejillas de 2, 3 o 4 columnas, logo y lema en una fila). `flex-wrap`, `min()` y `clamp()` suavizan los tamaños entre esos puntos.
 - **Identidad:** blanco y negro de alto contraste; el azul del logotipo, oscurecido a `#1f6fb2` para cumplir WCAG AA (5,28:1), marca enlaces y botones. Tipografías de Google Fonts: **Lora** en títulos (serif, como el logotipo) y **Open Sans** en el texto.
 - **Buenas prácticas:** variables CSS, una hoja común (`base.css`) y una por página, foco visible, enlace para saltar al contenido, página actual marcada (clase `activo` y `aria-current`), tablas desplazables sin desbordar la página y mapas/video con `aspect-ratio`.
 - Validado con el W3C Markup Validation Service y el W3C CSS Validator.

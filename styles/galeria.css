@@ -2,11 +2,11 @@
    Página Galería
    ========================================================== */
 
-/* Imágenes: el banner ocupa toda la fila y las cuadradas se
-   reparten debajo; en móvil todo queda en una columna. */
+/* Imágenes: en móvil, una columna; desde tableta el banner ocupa
+   toda la fila y las cuadradas se reparten debajo (media query) */
 .galeria {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--espacio);
 }
 
@@ -48,4 +48,12 @@
 
 main section:last-child {
     text-align: center;
+}
+
+/* ---------- Media queries ---------- */
+/* Tableta en adelante: las imágenes cuadradas en dos columnas */
+@media screen and (min-width: 768px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
