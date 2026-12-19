@@ -15,10 +15,11 @@
     align-items: center;
 }
 
-/* Mapas: una columna en móvil y hasta tres en escritorio */
+/* Mapas: una columna en móvil; dos en tableta y tres en
+   escritorio con las media queries del final */
 .mapas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--espacio);
 }
 
@@ -136,4 +137,19 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     margin: 0;
+}
+
+/* ---------- Media queries ---------- */
+/* Tableta: dos mapas por fila */
+@media screen and (min-width: 768px) {
+    .mapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Escritorio: los tres mapas en una fila */
+@media screen and (min-width: 1024px) {
+    .mapas {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
