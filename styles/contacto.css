@@ -79,8 +79,8 @@
     padding: 0.7rem;
     border: 1px solid #8a8a8a;
     border-radius: var(--radio);
-    font-family: inherit;
-    font-size: inherit;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
     background-color: #ffffff;
 }
 
@@ -88,6 +88,21 @@
 .formulario select:focus,
 .formulario textarea:focus {
     border-color: var(--color-accion);
+}
+
+/* Grupo de radios dentro del fieldset: sin el marco del fieldset
+   principal, solo su leyenda como etiqueta */
+.formulario .grupo {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.grupo legend {
+    padding: 0;
+    margin-bottom: 0.3rem;
+    font-family: var(--fuente-texto);
+    font-weight: 600;
 }
 
 /* Opciones (radios y casilla): cada control va junto a su etiqueta

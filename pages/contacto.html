@@ -110,11 +110,13 @@
                             <option value="indio-colorado">Redondel del Indio Colorado</option>
                         </select>
                     </p>
-                    <p>Tipo de compra:</p>
-                    <p class="opciones">
-                        <span class="opcion"><input type="radio" id="menor" name="tipo" value="menor" checked> <label for="menor">Al por menor</label></span>
-                        <span class="opcion"><input type="radio" id="mayor" name="tipo" value="mayor"> <label for="mayor">Al por mayor</label></span>
-                    </p>
+                    <fieldset class="grupo">
+                        <legend>Tipo de compra:</legend>
+                        <p class="opciones">
+                            <span class="opcion"><input type="radio" id="menor" name="tipo" value="menor" checked> <label for="menor">Al por menor</label></span>
+                            <span class="opcion"><input type="radio" id="mayor" name="tipo" value="mayor"> <label for="mayor">Al por mayor</label></span>
+                        </p>
+                    </fieldset>
                     <p>
                         <label for="mensaje">Mensaje:</label>
                         <textarea id="mensaje" name="mensaje" rows="5" cols="40" required></textarea>
