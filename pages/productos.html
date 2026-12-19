@@ -33,7 +33,7 @@
 
         <section>
             <h3>Categorías</h3>
-            <div class="tabla">
+            <div class="tabla" tabindex="0" role="region" aria-label="Tabla de categorías de productos">
                 <table>
                     <caption>Categorías de productos disponibles</caption>
                     <thead>
@@ -45,7 +45,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <th scope="row" rowspan="4">Vestimenta</th>
+                            <th scope="rowgroup" rowspan="4">Vestimenta</th>
                             <td>Ropa interior</td>
                             <td>Damas, caballeros y niños</td>
                         </tr>
@@ -61,8 +61,10 @@
                             <td>Pijamas y medias</td>
                             <td>Toda la familia</td>
                         </tr>
+                    </tbody>
+                    <tbody>
                         <tr>
-                            <th scope="row" rowspan="5">Dormitorio y baño</th>
+                            <th scope="rowgroup" rowspan="5">Dormitorio y baño</th>
                             <td>Edredones</td>
                             <td>Hogar</td>
                         </tr>
@@ -82,8 +84,10 @@
                             <td>Toallas</td>
                             <td>Hogar</td>
                         </tr>
+                    </tbody>
+                    <tbody>
                         <tr>
-                            <th scope="row" rowspan="3">Hogar</th>
+                            <th scope="rowgroup" rowspan="3">Hogar</th>
                             <td>Electrodomésticos</td>
                             <td>Hogar</td>
                         </tr>
