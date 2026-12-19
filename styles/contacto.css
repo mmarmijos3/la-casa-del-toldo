@@ -1,0 +1,123 @@
+/* ==========================================================
+   Página Contacto
+   ========================================================== */
+
+/* Tabla de sucursales: el teléfono (rowspan) centrado y destacado */
+.tabla td[rowspan] {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Mapas: una columna en móvil y hasta tres en escritorio */
+.mapas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espacio);
+}
+
+.mapa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mapa h4 {
+    flex: 1;
+}
+
+/* El atributo height="300" del HTML se reemplaza por una
+   proporción 4:3 para que el mapa se adapte al ancho disponible */
+.mapa iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 0;
+    border-radius: var(--radio);
+}
+
+/* ---------- Formulario ---------- */
+.formulario {
+    width: min(100%, 40rem);
+    padding: var(--espacio);
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio);
+}
+
+/* Sin esto un fieldset no se encoge por debajo de su contenido */
+.formulario fieldset {
+    min-inline-size: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-linea);
+    border-radius: var(--radio);
+}
+
+.formulario legend {
+    padding-inline: 0.5rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+}
+
+.formulario label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+/* Campos de texto a todo el ancho; radios y casillas no */
+.formulario input:not([type="radio"]):not([type="checkbox"]),
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #8a8a8a;
+    border-radius: var(--radio);
+    font: inherit;
+    background-color: #ffffff;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    border-color: var(--color-accion);
+}
+
+/* Opciones (radios y casilla): cada control va junto a su etiqueta
+   dentro de .opcion, así nunca se separan al bajar de línea */
+.opciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.opciones label {
+    display: inline;
+    margin: 0;
+    font-weight: 400;
+}
+
+.opciones input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--color-accion);
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+}

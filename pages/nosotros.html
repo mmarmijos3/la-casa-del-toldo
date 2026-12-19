@@ -5,59 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Historia, misión, visión, valores y sucursales de La Casa del Toldo.">
     <title>Nosotros | La Casa del Toldo</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/nosotros.css">
 </head>
 <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header>
-        <a href="index.html"><img src="img/logo.png" alt="Logotipo de La Casa del Toldo" width="281" height="125"></a>
-        <h1>Almacenes La Casa del Toldo</h1>
-        <p><em>¡Los mejores productos al mejor precio!</em></p>
+        <div class="marca">
+            <a href="../index.html"><img src="../img/logo.png" alt="Logotipo de La Casa del Toldo" width="281" height="125"></a>
+            <h1>Almacenes La Casa del Toldo</h1>
+            <p><em>¡Los mejores productos al mejor precio!</em></p>
+        </div>
         <nav>
             <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
                 <li><a href="productos.html">Productos</a></li>
                 <li><a href="galeria.html">Galería</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
         </nav>
     </header>
-    <hr>
 
-    <main>
+    <main id="contenido">
         <h2>Nosotros</h2>
 
-        <section>
+        <section class="intro">
             <h3>¿Quiénes somos?</h3>
             <p>La Casa del Toldo es una empresa ecuatoriana con presencia en Santo Domingo de los Tsáchilas que se dedica a la importación, fabricación y distribución de productos para el hogar y prendas de vestir. Atiende ventas al por mayor y al por menor, y realiza envíos a todo el país.</p>
         </section>
 
-        <section>
-            <h3>Misión</h3>
-            <p>Ofrecer a las familias ecuatorianas productos para el hogar y prendas de vestir de calidad a precios accesibles, mediante la importación, fabricación y distribución directa, con una atención cercana y envíos a todo el país.</p>
-        </section>
+        <div class="rejilla">
+            <section class="tarjeta">
+                <h3>Misión</h3>
+                <p>Ofrecer a las familias ecuatorianas productos para el hogar y prendas de vestir de calidad a precios accesibles, mediante la importación, fabricación y distribución directa, con una atención cercana y envíos a todo el país.</p>
+            </section>
 
-        <section>
-            <h3>Visión</h3>
-            <p>Ser el almacén de referencia en Santo Domingo de los Tsáchilas y en el Ecuador en productos para el hogar y vestimenta, reconocido por su variedad, sus precios de fábrica y su servicio.</p>
-        </section>
+            <section class="tarjeta">
+                <h3>Visión</h3>
+                <p>Ser el almacén de referencia en Santo Domingo de los Tsáchilas y en el Ecuador en productos para el hogar y vestimenta, reconocido por su variedad, sus precios de fábrica y su servicio.</p>
+            </section>
+        </div>
 
         <section>
             <h3>Valores</h3>
-            <dl>
-                <dt>Calidad</dt>
-                <dd>Seleccionamos y fabricamos productos duraderos.</dd>
-                <dt>Precio justo</dt>
-                <dd>Trasladamos al cliente el ahorro de comprar directamente a la fuente.</dd>
-                <dt>Compromiso</dt>
-                <dd>Cumplimos con cada pedido, al por mayor o al por menor.</dd>
-                <dt>Atención personalizada</dt>
-                <dd>Cada cliente recibe orientación según lo que necesita.</dd>
+            <dl class="rejilla valores">
+                <div class="tarjeta">
+                    <dt>Calidad</dt>
+                    <dd>Seleccionamos y fabricamos productos duraderos.</dd>
+                </div>
+                <div class="tarjeta">
+                    <dt>Precio justo</dt>
+                    <dd>Trasladamos al cliente el ahorro de comprar directamente a la fuente.</dd>
+                </div>
+                <div class="tarjeta">
+                    <dt>Compromiso</dt>
+                    <dd>Cumplimos con cada pedido, al por mayor o al por menor.</dd>
+                </div>
+                <div class="tarjeta">
+                    <dt>Atención personalizada</dt>
+                    <dd>Cada cliente recibe orientación según lo que necesita.</dd>
+                </div>
             </dl>
         </section>
 
         <section>
             <h3>Nuestras sucursales</h3>
-            <ol>
+            <ol class="sucursales">
                 <li><strong>Matriz:</strong> Calle 508 y Peatonal 3 de Julio, Santo Domingo.</li>
                 <li><strong>Sucursal 29 de Mayo:</strong> Avenida 29 de Mayo, Santo Domingo.</li>
                 <li><strong>Sucursal Redondel del Indio Colorado:</strong> Vía principal, Redondel del Indio Colorado, Santo Domingo.</li>
@@ -66,7 +80,6 @@
         </section>
     </main>
 
-    <hr>
     <footer>
         <p>Síguenos:
             <a href="https://www.tiktok.com/@lacasadeltoldo.ec" target="_blank" rel="noopener">TikTok</a> |
