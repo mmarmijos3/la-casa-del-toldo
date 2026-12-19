@@ -63,3 +63,11 @@ main > p {
 .pasos li {
     padding: 0.4rem 0 0.4rem 0.5rem;
 }
+
+/* ---------- Media queries ---------- */
+/* Tableta en adelante: los tres productos destacados en una fila */
+@media screen and (min-width: 768px) {
+    main .rejilla {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
