@@ -82,26 +82,26 @@
         <section>
             <h3>Escríbenos</h3>
             <p>Atención inmediata por <a href="https://wa.me/593999944992" target="_blank" rel="noopener">WhatsApp</a>, o déjanos tu mensaje:</p>
-            <form action="#" method="post">
+            <form class="formulario" action="#" method="post">
                 <fieldset>
                     <legend>Datos de contacto</legend>
                     <p>
-                        <label for="nombre">Nombre completo:</label><br>
+                        <label for="nombre">Nombre completo:</label>
                         <input type="text" id="nombre" name="nombre" required>
                     </p>
                     <p>
-                        <label for="telefono">Teléfono:</label><br>
+                        <label for="telefono">Teléfono:</label>
                         <input type="tel" id="telefono" name="telefono" placeholder="0991234567">
                     </p>
                     <p>
-                        <label for="correo">Correo electrónico:</label><br>
+                        <label for="correo">Correo electrónico:</label>
                         <input type="email" id="correo" name="correo" required>
                     </p>
                 </fieldset>
                 <fieldset>
                     <legend>Tu consulta</legend>
                     <p>
-                        <label for="sucursal">Sucursal de preferencia:</label><br>
+                        <label for="sucursal">Sucursal de preferencia:</label>
                         <select id="sucursal" name="sucursal">
                             <option value="matriz">Matriz</option>
                             <option value="29-de-mayo">29 de Mayo</option>
@@ -109,22 +109,22 @@
                         </select>
                     </p>
                     <p>Tipo de compra:</p>
-                    <p>
+                    <p class="opciones">
                         <input type="radio" id="menor" name="tipo" value="menor" checked>
                         <label for="menor">Al por menor</label>
                         <input type="radio" id="mayor" name="tipo" value="mayor">
                         <label for="mayor">Al por mayor</label>
                     </p>
                     <p>
-                        <label for="mensaje">Mensaje:</label><br>
+                        <label for="mensaje">Mensaje:</label>
                         <textarea id="mensaje" name="mensaje" rows="5" cols="40" required></textarea>
                     </p>
-                    <p>
+                    <p class="opciones">
                         <input type="checkbox" id="envio" name="envio" value="si">
                         <label for="envio">Necesito envío a otra ciudad</label>
                     </p>
                 </fieldset>
-                <p>
+                <p class="acciones">
                     <button type="submit">Enviar mensaje</button>
                     <button type="reset">Limpiar</button>
                 </p>
