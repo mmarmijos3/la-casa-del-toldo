@@ -1,0 +1,38 @@
+/* ==========================================================
+   Página Contacto
+   ========================================================== */
+
+/* Tabla de sucursales: el teléfono (rowspan) centrado y destacado */
+.tabla td[rowspan] {
+    vertical-align: middle;
+    text-align: center;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Mapas: una columna en móvil y hasta tres en escritorio */
+.mapas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--espacio);
+}
+
+.mapa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mapa h4 {
+    flex: 1;
+}
+
+/* El atributo height="300" del HTML se reemplaza por una
+   proporción 4:3 para que el mapa se adapte al ancho disponible */
+.mapa iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border: 0;
+    border-radius: var(--radio);
+}
