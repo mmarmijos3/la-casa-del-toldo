@@ -88,12 +88,19 @@
     border-color: var(--color-accion);
 }
 
-/* Opciones (radios y casilla): etiqueta en la misma línea */
+/* Opciones (radios y casilla): cada control va junto a su etiqueta
+   dentro de .opcion, así nunca se separan al bajar de línea */
 .opciones {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1.25rem;
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 .opciones label {
